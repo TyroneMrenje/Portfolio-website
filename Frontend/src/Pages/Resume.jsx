@@ -5,6 +5,7 @@ import Footer from "../Components/Footer";
 import { FaGithub,FaLinkedin,  } from "react-icons/fa";
 import { SiGmail, SiLetterboxd } from "react-icons/si";
 import { IoMdSend } from "react-icons/io";
+import {motion } from 'framer-motion';
 
 
 const Resume = () =>{
@@ -90,7 +91,7 @@ const Resume = () =>{
             </a>  
           </div>
         </div>
-        
+       
         <form onSubmit={handleSubmit} className="flex flex-col items-center border border-gray-100/10 text-[#ffffff] md:w-[55%] rounded-md backdrop-blur bg-stone-900/40  p-5 space-y-2">
           {status==="Success" && (
              <p className="text-green-400 text-sm"> Message sent successfully</p> )

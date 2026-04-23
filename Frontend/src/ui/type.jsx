@@ -4,7 +4,7 @@ import Typewriter from "typewriter-effect";
 function Type() {
   
   return (
-    <div className="relative text-2xl md:text-3xl text-[#d1d6e0]">
+    <div className="relative text-2xl text-bold text-[#d1d6e0]">
       <Typewriter
         options={{
           strings: [

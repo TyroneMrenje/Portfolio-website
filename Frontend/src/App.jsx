@@ -1,23 +1,13 @@
-import FrontPage from './Pages/frontPage'
-import Resume from './Pages/Resume'
-import About from './Pages/About'
-import  {BrowserRouter, Routes, Route} from 'react-router-dom'
-import { Suspense } from "react";
-import Layout from './Pages/layout'
+import { BrowserRouter } from 'react-router-dom'
+import AppRoutes from './AppRoutes'
+
 
 
 function App() {
-
-  return (
+   
+  return (  
     <BrowserRouter>
-     <Suspense>
-      <Routes>  
-        <Route path="/" element={<Layout />}/>
-        <Route index element={ < FrontPage />}/>
-        <Route path="/contact" element={<Resume />}/>
-        <Route  path="/about" element={<About />}/>
-      </Routes>
-    </Suspense>
+       <AppRoutes /> 
     </BrowserRouter>
   )
 }

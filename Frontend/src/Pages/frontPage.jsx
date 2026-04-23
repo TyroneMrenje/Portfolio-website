@@ -7,20 +7,22 @@ import Footer from "../Components/Footer";
 import { skillsCategory } from "../about/skills";
 import { FaGithub,FaLinkedin, } from "react-icons/fa";
 import {SiGmail } from "react-icons/si";
+import { motion } from 'framer-motion';
+import Skeleton from 'react-loading-skeleton'
 
 
 
-const FrontPage = () => {
+const FrontPage = ({loading}) => {
    
   return (
     <div className=" box-border  overflow-hidden scroll-smooth">
       <App /> 
       <Navbar />   
        <div className="flex flex-col relative h-screen items-center justify-center  md:mt-10">  
-          <img src={assets.profile_icon} loading="lazy" className="h-50 w-50 md:w-69 md:h-70 object-cover rounded-full" /> 
+           <img src={assets.profile_icon} loading="lazy" className="h-50 w-50 md:w-69 md:h-70 object-cover rounded-full" /> 
           <div className="flex flex-col p-5 mx-auto md:gap-3 text-center space-y-2">
-            <span className="text-[#d1d6e0] text-2xl md:text-3xl">Build.Innovate.Learn</span>
-              <h1  className="text-green-300 text-4xl md:text-6xl  font-bold tracking-tight" >
+           { loading? <Skeleton />:<span className="text-[#d1d6e0] text-xl md:text-2xl">Build. Innovate. Learn</span>}
+              <h1  className="text-green-300 text-3xl md:text-5xl  font-bold tracking-tight" >
                 Tyrone Chama Mrenje
              </h1>
           </div> 
@@ -28,7 +30,15 @@ const FrontPage = () => {
              < Type />
           </div>
         </div> 
-      <div className="flex relative">
+
+       <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="rounded-lg p-8"
+        >
+      <div className="flex relative">     
           <div className=" backdrop-blur shadow-md bg-stone-900/40 rounded-xl bg-bg/50 m-3 md:ml-7  md:h-130 md:w-[95%]">
           <div className="flex justify-center py-4">
                 <span className="text-[#f0f7ff] text-2xl mr-10 font-bold">About me</span>
@@ -63,21 +73,49 @@ const FrontPage = () => {
             </div>
         </div>
       </div>  
-      </div>
-    <div className="flex relative flex-col justify-center text-[#f0f7ff] items-center mt-7 md:mt-15 ">
-    <p className=" text-2xl md:text-4xl font-medium mb-7"> Lets connect </p>
+    </div>
+  </motion.div>
+    <div className="flex relative flex-col justify-center text-[#f0f7ff] items-center ">
+    <motion.div
+     initial={{ opacity: 0, y: 40 }}
+     whileInView={{ opacity: 1, y: 0 }}
+     viewport={{ once: true, amount: 0.6 }}
+     transition={{ duration: 1, ease: "easeOut",delay:0.1 }}
+     className="rounded-lg"      
+    >
+    <p className=" text-2xl md:text-3xl font-medium mb-5"> Lets connect </p>
+    </motion.div>
     <div className="gap-5 flex flex-row">
-      <a href="https://github.com/TyroneMrenje" aria-label="Github">
-      <FaGithub className="w-7 h-7 md:w-10 md:h-10 transition delay-70 duration-150 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-indigo-500 "/>
-      </a>
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 1, ease: "easeInOut",delay:0.3 }}      
+      >
+        <a href="https://github.com/TyroneMrenje" aria-label="Github">
+        <FaGithub className="w-7 h-7 md:w-8 md:h-8 transition delay-70 duration-150 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-indigo-500 "/>
+        </a>
+      </motion.div>
 
-      <a href="https://www.linkedin.com/in/tyrone-mrenje/" aria-label="Linkedin">
-      <FaLinkedin className="w-7 h-7 md:w-10 md:h-10 transition delay-70 duration-150 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-indigo-500"/>
-      </a>
+      <motion.div initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 1, ease: "easeInOut",delay:0.5 }}      
+      >
+        <a href="https://www.linkedin.com/in/tyrone-mrenje/" aria-label="Linkedin">
+        <FaLinkedin className="w-7 h-7 md:w-8 md:h-8 transition delay-70 duration-150 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-indigo-500"/>
+        </a>
+      </motion.div>
 
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tyronemrenje@gmail.com" aria-label="Gmail">
-      <SiGmail className=" w-7 h-7 md:w-10  md:h-10 transition delay-30 duration-120 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-indigo-500"/>
-      </a>             
+      <motion.div initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 1, ease: "easeInOut",delay:0.7}}      
+      >
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tyronemrenje@gmail.com" aria-label="Gmail">
+        <SiGmail className=" w-7 h-7 md:w-8  md:h-8 transition delay-30 duration-120 ease-in-out hover:-translate-y-1 hover:scale-110 hover:text-indigo-500"/>
+        </a>   
+      </motion.div>          
     </div>
     </div>
       <Footer />
