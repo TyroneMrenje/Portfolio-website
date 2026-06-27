@@ -53,7 +53,7 @@ const Navbar = () => {
 
         {isOpen && (
           <div className="md:hidden py-4">
-            <div className="flex flex-col space-y-4 w-full h-30 items-center text-xl text-white">
+            <div className="flex flex-col space-y-4 w-full h-30 items-center text-md text-white">
               <Link
                 to="/"
                 className="relative after:block after:h-[2px] after:bg-white after:scale-x-0 after:transition-transform after:duration-150 after:origin-left hover:after:scale-x-100"
